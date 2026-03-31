@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <meta name="theme-color" content="#ff6b6b">
+  <title>💖 A Little Question for You 💖</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #ffdde1 0%, #ee9ca7 100%);
+      font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Inter', 'Quicksand', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* floating hearts animation */
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) rotate(20deg);
+        opacity: 0;
+      }
+    }
+
+    .floating-heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 1.5rem;
+      pointer-events: none;
+      z-index: 999;
+      animation: floatHeart 4s ease-out forwards;
+    }
+
+    /* main card */
+    .confession-card {
+      max-width: 550px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.98);
+      border-radius: 2rem;
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2), 0 0 0 8px rgba(255, 255, 255, 0.5);
+      overflow: hidden;
+      position: relative;
+      z-index: 10;
+      transition: transform 0.2s ease;
+    }
+
+    .confession-card:active {
+      transform: scale(0.99);
+    }
+
+    /* header with cute gradient */
+    .card-header {
+      background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+      padding: 1.5rem 1.2rem;
+      text-align: center;
+      color: white;
+    }
+
+    .card-header h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-header p {
+      font-size: 0.9rem;
+      opacity: 0.95;
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    /* content area */
+    .content {
+      padding: 2rem 1.5rem;
+    }
+
+    /* question container */
+    .question-container {
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .question-text {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #2d2d4a;
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .question-emoji {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    /* button group */
+    .button-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin: 1.8rem 0;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      padding: 0.9rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 60px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+      min-width: 120px;
+    }
+
+    .btn-yes {
+      background: #ff6b6b;
+      color: white;
+      box-shadow: 0 4px 0 #c23b3b;
+    }
+
+    .btn-yes:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #c23b3b;
+    }
+
+    .btn-no {
+      background: #b0b0b0;
+      color: white;
+      box-shadow: 0 4px 0 #6e6e6e;
+    }
+
+    .btn-no:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #6e6e6e;
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, #6b5b95, #8a74b3);
+      color: white;
+      box-shadow: 0 4px 0 #4a3a6e;
+    }
+
+    /* progress indicator */
+    .progress-steps {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 2rem;
+    }
+
+    .step-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ddd;
+      transition: all 0.3s;
+    }
+
+    .step-dot.active {
+      background: #ff6b6b;
+      width: 24px;
+      border-radius: 10px;
+    }
+
+    .step-dot.completed {
+      background: #6b5b95;
+    }
+
+    /* confession reveal area */
+    .confession-reveal {
+      text-align: center;
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .big-heart {
+      font-size: 4rem;
+      animation: heartbeat 1s ease-in-out infinite;
+      display: inline-block;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    .confession-message {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: #ff4d4d;
+      margin: 1rem 0;
+      line-height: 1.4;
+    }
+
+    .confession-sub {
+      color: #5a4a6e;
+      font-size: 1rem;
+      margin-top: 1rem;
+    }
+
+    .reset-btn {
+      background: #ffb347;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-top: 1.5rem;
+      transition: all 0.2s;
+      box-shadow: 0 3px 0 #c47d2e;
+    }
+
+    .reset-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #c47d2e;
+    }
+
+    /* response message area */
+    .response-message {
+      background: #fef0f0;
+      border-radius: 1rem;
+      padding: 1rem;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #8b5a5a;
+      text-align: center;
+    }
+
+    /* hidden class */
+    .hidden {
+      display: none;
+    }
+
+    /* mobile optimizations */
+    @media (max-width: 500px) {
+      .content {
+        padding: 1.5rem;
+      }
+      .question-text {
+        font-size: 1.2rem;
+      }
+      .btn {
+        padding: 0.7rem 1.3rem;
+        font-size: 0.95rem;
+        min-width: 100px;
+      }
+      .confession-message {
+        font-size: 1.3rem;
+      }
+      .card-header h1 {
+        font-size: 1.4rem;
+      }
+    }
+
+    /* cute little bounce */
+    .btn:active {
+      transform: translateY(2px);
+    }
+  </style>
+</head>
+<body>
+
+<div class="confession-card" id="confessionCard">
+  <div class="card-header">
+    <h1>
+      <span>💭</span> A Little Something <span>💫</span>
+    </h1>
+    <p>just a few honest questions...</p>
+  </div>
+
+  <div class="content">
+    <!-- progress dots -->
+    <div class="progress-steps" id="progressSteps">
+      <div class="step-dot active" id="step1Dot"></div>
+      <div class="step-dot" id="step2Dot"></div>
+      <div class="step-dot" id="step3Dot"></div>
+    </div>
+
+    <!-- dynamic question area -->
+    <div id="questionArea" class="question-container">
+      <!-- content will be injected by JS -->
+    </div>
+  </div>
+</div>
+
+<script>
+  // State management
+  let currentStep = 1; // 1: single? 2: excited? 3: confession
+  let isSingle = null;
+  let isExcited = null;
+  let confessionRevealed = false;
+
+  // DOM elements
+  const questionArea = document.getElementById('questionArea');
+  const step1Dot = document.getElementById('step1Dot');
+  const step2Dot = document.getElementById('step2Dot');
+  const step3Dot = document.getElementById('step3Dot');
+
+  // Helper: update progress dots
+  function updateProgressDots() {
+    // reset all classes
+    step1Dot.classList.remove('active', 'completed');
+    step2Dot.classList.remove('active', 'completed');
+    step3Dot.classList.remove('active', 'completed');
+    
+    if (currentStep === 1) {
+      step1Dot.classList.add('active');
+    } else if (currentStep === 2) {
+      step1Dot.classList.add('completed');
+      step2Dot.classList.add('active');
+    } else if (currentStep === 3) {
+      step1Dot.classList.add('completed');
+      step2Dot.classList.add('completed');
+      step3Dot.classList.add('active');
+    }
+  }
+
+  // Create floating hearts animation
+  function createFloatingHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'floating-heart';
+    const hearts = ['❤️', '💖', '💗', '💓', '💕', '💘', '💝', '✨'];
+    heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
+    heart.style.animationDuration = (3 + Math.random() * 2) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => {
+      heart.remove();
+    }, 4000);
+  }
+
+  // burst confetti effect (simple and sweet)
+  function burstConfetti() {
+    if (typeof window.confetti === 'function') {
+      window.confetti({ particleCount: 120, spread: 60, origin: { y: 0.6 }, startVelocity: 20, colors: ['#ff6b6b', '#ff8e8e', '#ffb347', '#ffd966'] });
+      setTimeout(() => {
+        window.confetti({ particleCount: 50, spread: 35, origin: { y: 0.7, x: 0.3 }, startVelocity: 12 });
+      }, 150);
+    } else {
+      // fallback hearts
+      for (let i = 0; i < 25; i++) {
+        createFloatingHeart();
+      }
+    }
+  }
+
+  // Render step 1: Are you single?
+  function renderStep1() {
+    questionArea.innerHTML = `
+      <div class="question-emoji">💍✨</div>
+      <div class="question-text">Question 1:<br>Are you single? 💭</div>
+      <div class="button-group">
+        <button class="btn btn-yes" id="singleYes">💖 Yes, I am</button>
+        <button class="btn btn-no" id="singleNo">🤍 No</button>
+      </div>
+      <div class="response-message" id="responseMsg">✨ just being honest... ✨</div>
+    `;
+    
+    document.getElementById('singleYes')?.addEventListener('click', () => {
+      isSingle = true;
+      // cute little feedback
+      const msgDiv = document.getElementById('responseMsg');
+      if (msgDiv) {
+        msgDiv.innerHTML = "💕 That's wonderful! On to the next question... 💕";
+        msgDiv.style.background = "#e8f0e8";
+      }
+      setTimeout(() => {
+        currentStep = 2;
+        updateProgressDots();
+        renderStep2();
+      }, 800);
+    });
+    
+    document.getElementById('singleNo')?.addEventListener('click', () => {
+      isSingle = false;
+      const msgDiv = document.getElementById('responseMsg');
+      if (msgDiv) {
+        msgDiv.innerHTML = "💔 Oh! That's okay — I just wanted to be honest. Wishing you happiness! 💫";
+        msgDiv.style.background = "#ffe0e0";
+      }
+      // disable buttons after click to prevent multiple
+      const yesBtn = document.getElementById('singleYes');
+      const noBtn = document.getElementById('singleNo');
+      if (yesBtn) yesBtn.disabled = true;
+      if (noBtn) noBtn.disabled = true;
+      // add a reset button after a moment
+      setTimeout(() => {
+        const existingReset = document.getElementById('resetAfterNo');
+        if (!existingReset) {
+          const resetBtn = document.createElement('button');
+          resetBtn.id = 'resetAfterNo';
+          resetBtn.innerText = '🔄 Start Over';
+          resetBtn.className = 'reset-btn';
+          resetBtn.style.marginTop = '1rem';
+          resetBtn.addEventListener('click', () => resetFullFlow());
+          questionArea.appendChild(resetBtn);
+        }
+      }, 500);
+    });
+  }
+
+  // Step 2: Are you excited about what I'll ask next?
+  function renderStep2() {
+    questionArea.innerHTML = `
+      <div class="question-emoji">🤭🎀</div>
+      <div class="question-text">Question 2:<br>Are you excited about what I'll ask next? 🥰</div>
+      <div class="button-group">
+        <button class="btn btn-yes" id="excitedYes">😍 Yes! Tell me!</button>
+        <button class="btn btn-no" id="excitedNo">😅 Not really...</button>
+      </div>
+      <div class="response-message" id="responseMsg2">✨ curiosity is cute ✨</div>
+    `;
+    
+    document.getElementById('excitedYes')?.addEventListener('click', () => {
+      isExcited = true;
+      const msgDiv = document.getElementById('responseMsg2');
+      if (msgDiv) {
+        msgDiv.innerHTML = "🎉 Yay! Here it comes... 🎉";
+        msgDiv.style.background = "#f0e6ff";
+      }
+      setTimeout(() => {
+        currentStep = 3;
+        updateProgressDots();
+        renderStep3Confession();
+      }, 800);
+    });
+    
+    document.getElementById('excitedNo')?.addEventListener('click', () => {
+      isExcited = false;
+      const msgDiv = document.getElementById('responseMsg2');
+      if (msgDiv) {
+        msgDiv.innerHTML = "😊 That's okay — I'll still say it, because it's from the heart. 💖";
+        msgDiv.style.background = "#ffefef";
+      }
+      setTimeout(() => {
+        currentStep = 3;
+        updateProgressDots();
+        renderStep3Confession();
+      }, 1000);
+    });
+  }
+
+  // Step 3: The confession! (with both answers possible, but always sweet)
+  function renderStep3Confession() {
+    // create hearts animation
+    for (let i = 0; i < 8; i++) {
+      setTimeout(() => createFloatingHeart(), i * 150);
+    }
+    burstConfetti();
+    
+    const excitedText = isExcited ? 
+      "💖 You said you were excited — and honestly, that made my heart skip! 💖" : 
+      "😊 Even if you weren't sure what was coming, here's the honest truth... 😊";
+    
+    questionArea.innerHTML = `
+      <div class="confession-reveal">
+        <div class="big-heart">❤️‍🔥</div>
+        <div class="confession-message">
+          I really, really like you. 💕
+        </div>
+        <div class="confession-sub">
+          ${excitedText}<br><br>
+          🌸 You're amazing, and I've been wanting to tell you dear cuteiiii sukuuuuuuu. 🌸<br>
+          No pressure, no expectations — just wanted you to know how special you are to me.
+        </div>
+        <div class="response-message" style="margin-top: 1.5rem; background: #ffefef;" id="finalResponse">
+          💌 Whatever you feel, I'm glad I got to say it. 💌
+        </div>
+        <button class="reset-btn" id="resetFinalBtn">🔄 Start Over / Smile Again</button>
+      </div>
+    `;
+    
+    confessionRevealed = true;
+    
+    // add extra floating hearts continuously
+    const heartInterval = setInterval(() => {
+      if (document.body.contains(document.getElementById('confessionCard'))) {
+        createFloatingHeart();
+      } else {
+        clearInterval(heartInterval);
+      }
+    }, 800);
+    
+    // store interval to maybe clear later but it's fine
+    window.heartInterval = heartInterval;
+    
+    document.getElementById('resetFinalBtn')?.addEventListener('click', () => {
+      clearInterval(window.heartInterval);
+      resetFullFlow();
+    });
+  }
+
+  // Full reset function
+  function resetFullFlow() {
+    // clear any existing intervals
+    if (window.heartInterval) clearInterval(window.heartInterval);
+    
+    // reset state
+    currentStep = 1;
+    isSingle = null;
+    isExcited = null;
+    confessionRevealed = false;
+    
+    // reset progress dots
+    updateProgressDots();
+    
+    // re-render step 1
+    renderStep1();
+    
+    // remove any leftover floating hearts? not needed, they'll disappear naturally
+  }
+
+  // Add a little extra gentle interaction: when user clicks anywhere on the card, subtle feedback (optional)
+  function init() {
+    renderStep1();
+    
+    // load canvas-confetti for better celebration
+    const scriptConf = document.createElement('script');
+    scriptConf.src = "https://cdn.jsdelivr.net/npm/canvas-confetti@1";
+    scriptConf.onload = () => {
+      window.confetti = canvasConfetti;
+    };
+    document.head.appendChild(scriptConf);
+    
+    // optional: keyboard support (enter on buttons?)
+  }
+  
+  init();
+</script>
+</body>
+</html>
